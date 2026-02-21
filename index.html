@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth" data-theme="apus">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formația URTICARIE | Experiență Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            60: 'rgb(var(--brand-60) / <alpha-value>)', 
+                            30: 'rgb(var(--brand-30) / <alpha-value>)', 
+                            10: 'rgb(var(--brand-10) / <alpha-value>)', 
+                            text: 'rgb(var(--brand-text) / <alpha-value>)', 
+                            muted: 'rgb(var(--brand-muted) / <alpha-value>)',
+                        }
+                    },
+                    spacing: { '128': '32rem', }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        [data-theme="apus"] {
+            --brand-60: 26 21 20;      
+            --brand-30: 44 33 31;      
+            --brand-10: 212 175 55;    
+            --brand-text: 244 240 235; 
+            --brand-muted: 180 170 160;
+        }
+        [data-theme="padure"] {
+            --brand-60: 10 26 20;      
+            --brand-30: 20 46 35;      
+            --brand-10: 46 204 113;    
+            --brand-text: 232 245 240; 
+            --brand-muted: 160 180 170;
+        }
+        [data-theme="noapte"] {
+            --brand-60: 11 16 33;      
+            --brand-30: 21 32 60;      
+            --brand-10: 58 134 255;    
+            --brand-text: 237 242 249; 
+            --brand-muted: 160 175 200;
+        }
+
+        [data-theme="vintage"] {
+            --brand-60: 245 238 225;   
+            --brand-30: 232 220 200;   
+            --brand-10: 180 60 50;     
+            --brand-text: 42 33 24;    
+            --brand-muted: 130 115 100;
+        }
+        [data-theme="t1"] {
+            --brand-60: 247 248 250;   
+            --brand-30: 225 227 230;   
+            --brand-10: 59 130 246;    
+            --brand-text: 31 41 55;    
+            --brand-muted: 138 146 166;
+        }
+        [data-theme="t2"] {
+            --brand-60: 255 255 255;   
+            --brand-30: 244 244 245;   
+            --brand-10: 107 114 128;   
+            --brand-text: 17 24 39;    
+            --brand-muted: 209 213 219;
+        }
+        [data-theme="t3"] {
+            --brand-60: 250 248 246;   
+            --brand-30: 232 230 225;   
+            --brand-10: 184 194 204;   
+            --brand-text: 86 94 107;   
+            --brand-muted: 163 168 174;
+        }
+        [data-theme="t4"] {
+            --brand-60: 245 245 244;   
+            --brand-30: 217 215 211;   
+            --brand-10: 124 117 105;   
+            --brand-text: 58 58 58;    
+            --brand-muted: 168 159 145;
+        }
+        [data-theme="t5"] {
+            --brand-60: 255 255 255;   
+            --brand-30: 248 248 248;   
+            --brand-10: 0 0 0;         
+            --brand-text: 0 0 0;       
+            --brand-muted: 107 114 128;
+        }
+        [data-theme="t6"] {
+            --brand-60: 234 242 248;   
+            --brand-30: 208 218 227;   
+            --brand-10: 94 124 153;    
+            --brand-text: 44 62 80;    
+            --brand-muted: 152 175 198;
+        }
+        [data-theme="t7"] {
+            --brand-60: 248 249 250;   
+            --brand-30: 233 236 239;   
+            --brand-10: 249 115 22;    
+            --brand-text: 73 80 87;    
+            --brand-muted: 173 181 189;
+        }
+        [data-theme="t8"] {
+            --brand-60: 245 245 245;   
+            --brand-30: 217 221 227;   
+            --brand-10: 192 153 108;   
+            --brand-text: 108 122 137; 
+            --brand-muted: 154 165 177;
+        }
+        [data-theme="t9"] {
+            --brand-60: 240 243 247;   
+            --brand-30: 200 208 216;   
+            --brand-10: 49 151 149;    
+            --brand-text: 45 62 80;    
+            --brand-muted: 127 140 157;
+        }
+        [data-theme="t10"] {
+            --brand-60: 250 249 247;   
+            --brand-30: 237 234 231;   
+            --brand-10: 168 178 154;   
+            --brand-text: 92 90 87;    
+            --brand-muted: 199 195 191;
+        }
+
+        body {
+            background-color: rgb(var(--brand-60));
+            color: rgb(var(--brand-text));
+            overflow-x: hidden;
+            transition: background-color 1s ease, color 1s ease;
+        }
+
+        h1, h2, h3, p, span, div, a, button, input, select, textarea, i, ul, li {
+            transition-property: color, background-color, border-color, fill, box-shadow;
+            transition-duration: 1s;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgb(var(--brand-60)); }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--brand-30)); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--brand-10)); }
+
+        .cinematic-reveal {
+            opacity: 0; transform: translateY(50px);
+            transition: opacity 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+            will-change: opacity, transform;
+        }
+        .cinematic-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        .delay-200 { transition-delay: 200ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-600 { transition-delay: 600ms; }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        .animate-zoom { animation: slowZoom 25s linear infinite alternate; }
+
+        iframe {
+            border-radius: 0.375rem; 
+            transition: border-color 0.5s ease;
+            width: 100%;
+            height: 100%;
+        }
+
+        ::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-10 selection:text-brand-60">
+
+    <audio id="bg-music" loop>
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Tours/Enthusiast/Tours_-_01_-_Enthusiast.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center transition-all duration-500" id="main-nav">
+        <a href="#" class="text-xl md:text-2xl font-serif tracking-[0.2em] uppercase text-brand-text hover:text-brand-10 z-50">
+            Formatia Urticarie
+        </a>
+        
+        <div class="hidden md:flex space-x-10 items-center">
+            <a href="#povestea" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-text/80 hover:text-brand-10">Povestea</a>
+            <a href="#evenimente" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-text/80 hover:text-brand-10">Evenimente</a>
+            <a href="#lansari" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-text/80 hover:text-brand-10">Video</a>
+            <a href="#rezervare" class="border border-brand-10/50 px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-10 hover:bg-brand-10 hover:text-brand-60 rounded-md">Contact</a>
+        </div>
+
+        <button class="md:hidden text-brand-text z-50 hover:text-brand-10" id="mobile-menu-btn">
+            <i data-lucide="menu" class="w-8 h-8"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-60 z-40 flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-all duration-500">
+        <a href="#povestea" class="mobile-link text-2xl font-serif uppercase tracking-widest text-brand-text hover:text-brand-10">Povestea</a>
+        <a href="#evenimente" class="mobile-link text-2xl font-serif uppercase tracking-widest text-brand-text hover:text-brand-10">Evenimente</a>
+        <a href="#lansari" class="mobile-link text-2xl font-serif uppercase tracking-widest text-brand-text hover:text-brand-10">Video</a>
+        <a href="#rezervare" class="mobile-link text-2xl font-serif uppercase tracking-widest text-brand-10 hover:text-brand-60 hover:bg-brand-10 px-6 py-2 border border-brand-10 rounded-md">Contact</a>
+    </div>
+
+    <section class="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=2000&auto=format&fit=crop" 
+             alt="[Imagine Formație Live Premium]" 
+             class="absolute inset-0 w-full h-full object-cover opacity-40 animate-zoom" />
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-60/80 via-brand-60/40 to-brand-60"></div>
+
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto mt-20">
+            <p class="text-brand-10 font-sans font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-6 cinematic-reveal">
+                Premium Folk Band
+            </p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-normal text-brand-text cinematic-reveal delay-200 leading-tight drop-shadow-lg">
+                Sufletul Autentic <br/>
+                <span class="italic text-brand-10">al Sărbătorii Tale.</span>
+            </h1>
+            <p class="mt-8 text-sm md:text-lg font-sans font-light text-brand-text/90 max-w-2xl mx-auto cinematic-reveal delay-400 drop-shadow-md">
+                Nu cântăm doar piese. Creăm coloana sonoră a celor mai prețioase amintiri din viața ta, îmbinând rafinamentul absolut cu energia pură a tradiției.
+            </p>
+            
+            <div class="mt-12 cinematic-reveal delay-600">
+                <a href="#rezervare" class="inline-block bg-brand-10 text-brand-60 px-10 py-4 text-xs font-bold uppercase tracking-[0.2em] rounded-md shadow-xl shadow-brand-10/20 hover:scale-105 transition-transform">
+                    Contactează Urticarie
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 h-32 flex flex-col items-center cinematic-reveal delay-600">
+            <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-text/50 mb-4 transform -rotate-90 origin-bottom translate-y-8">Descoperă</span>
+            <div class="w-[1px] h-full bg-gradient-to-b from-brand-10 to-transparent"></div>
+        </div>
+    </section>
+
+    <section id="povestea" class="relative bg-brand-60 py-32 px-6 md:px-12 lg:px-32 z-10">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            
+            <div class="w-full lg:w-1/2 cinematic-reveal">
+                <p class="text-brand-10 text-xs font-bold tracking-[0.3em] uppercase mb-6">Filozofia Noastră</p>
+                <h2 class="text-4xl md:text-5xl font-serif leading-tight text-brand-text mb-8">
+                    Există momente care nu se repetă. <br>
+                    <span class="text-brand-muted italic">Ele trebuie trăite impecabil.</span>
+                </h2>
+                <p class="text-lg font-light text-brand-text/80 leading-relaxed mb-6">
+                    Alegerea muzicii este cea mai importantă decizie pentru reușita unui eveniment. Cu un repertoriu vast ce străbate toate zonele folclorice ale României, aducem pe scenă nu doar tehnică desăvârșită, ci și emoție reală, palpabilă.
+                </p>
+                <p class="text-lg font-light text-brand-text/80 leading-relaxed">
+                    Suntem muzicieni de profesie, dedicați excelenței. De la primul acord la primirea invitaților, până la hora de la finalul nopții, garantăm o atmosferă vibrantă, unde eleganța întâlnește spiritul de petrecere românesc.
+                </p>
+            </div>
+            
+            <div class="w-full lg:w-1/2 relative cinematic-reveal delay-200">
+                <div class="relative w-full aspect-[4/5] md:w-4/5 md:ml-auto z-10">
+                    <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=2000&auto=format&fit=crop" 
+                         alt="[Imagine Instrumente muzicale tradiționale]" 
+                         class="absolute inset-0 w-full h-full object-cover shadow-2xl rounded-sm" />
+                    <div class="absolute inset-0 border border-brand-10/40 m-4 rounded-sm"></div>
+                </div>
+                <div class="absolute top-1/2 -left-10 w-full aspect-square bg-brand-10/10 blur-[100px] rounded-full -z-10 transform -translate-y-1/2"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="evenimente" class="relative bg-brand-30 py-32 px-6 z-10">
+        <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-brand-60 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-24 cinematic-reveal">
+                <p class="text-brand-10 text-xs font-bold tracking-[0.3em] uppercase mb-4">Repertoriu & Evenimente</p>
+                <h2 class="text-4xl md:text-6xl font-serif text-brand-text">Unde prinde viață <span class="italic text-brand-muted">magia</span>.</h2>
+            </div>
+
+            <div class="space-y-32">
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+                    <div class="w-full md:w-1/2 cinematic-reveal">
+                        <div class="overflow-hidden aspect-[16/10] relative group rounded-sm shadow-xl border border-brand-60/20">
+                            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=2070&auto=format&fit=crop" 
+                                 alt="[Imagine petrecere nuntă elegantă]" 
+                                 class="w-full h-full object-cover transform transition-transform duration-[2000ms] group-hover:scale-110 filter brightness-90" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <h3 class="absolute bottom-8 left-8 text-4xl font-serif text-white">Nunți de Poveste</h3>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 cinematic-reveal delay-200">
+                        <p class="text-brand-10 text-sm font-bold tracking-widest uppercase mb-4">Ziua voastră. Regulile voastre.</p>
+                        <p class="text-lg font-light text-brand-text/80 leading-relaxed mb-8">
+                            Nunta voastră nu este doar un eveniment de bifat, este o celebrare a iubirii alături de toți cei dragi. Noi ne asigurăm că ringul de dans va fi plin de la început până la sfârșit.
+                        </p>
+                        <ul class="space-y-4 text-brand-text/90 font-light">
+                            <li class="flex items-center gap-4"><i data-lucide="check" class="text-brand-10 w-5 h-5"></i> Primirea invitaților cu muzică ambientală.</li>
+                            <li class="flex items-center gap-4"><i data-lucide="check" class="text-brand-10 w-5 h-5"></i> Momente tradiționale susținute live.</li>
+                            <li class="flex items-center gap-4"><i data-lucide="check" class="text-brand-10 w-5 h-5"></i> Show exploziv la petrecere, adaptat publicului.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
+                    <div class="w-full md:w-1/2 cinematic-reveal">
+                        <div class="overflow-hidden aspect-[16/10] relative group rounded-sm shadow-xl border border-brand-60/20">
+                            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" 
+                                 alt="[Imagine decorare masă eveniment familial]" 
+                                 class="w-full h-full object-cover transform transition-transform duration-[2000ms] group-hover:scale-110 filter brightness-90" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <h3 class="absolute bottom-8 right-8 text-4xl font-serif text-white">Botezuri</h3>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 cinematic-reveal delay-200">
+                        <p class="text-brand-10 text-sm font-bold tracking-widest uppercase mb-4">Bucuria noilor începuturi.</p>
+                        <p class="text-lg font-light text-brand-text/80 leading-relaxed mb-8">
+                            Un eveniment cald, de familie, unde emoția primează. Creăm o atmosferă primitoare și plină de viață, cu melodii de suflet, de petrecere și joc. Adaptăm volumul și ritmul pentru ca toți invitații să se simtă excelent.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+                    <div class="w-full md:w-1/2 cinematic-reveal">
+                        <div class="overflow-hidden aspect-[16/10] relative group rounded-sm shadow-xl border border-brand-60/20">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" 
+                                 alt="[Imagine petrecere privata, majorat]" 
+                                 class="w-full h-full object-cover transform transition-transform duration-[2000ms] group-hover:scale-110 filter brightness-90" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <h3 class="absolute bottom-8 left-8 text-4xl font-serif text-white">Petreceri Private</h3>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 cinematic-reveal delay-200">
+                        <p class="text-brand-10 text-sm font-bold tracking-widest uppercase mb-4">Majorate & Aniversări.</p>
+                        <p class="text-lg font-light text-brand-text/80 leading-relaxed mb-8">
+                            Fie că este vorba despre un majorat exploziv, o aniversare restrânsă sau o petrecere corporate, adaptăm energia și repertoriul pentru a rezona cu publicul prezent. Aducem voia bună și transformăm orice ocazie într-un spectacol interactiv, plin de viață.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="lansari" class="relative bg-brand-60 py-32 px-6 z-10">
+        <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-brand-30 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 cinematic-reveal">
+                <div>
+                    <p class="text-brand-10 text-xs font-bold tracking-[0.3em] uppercase mb-4">Cinematograf</p>
+                    <h2 class="text-4xl md:text-5xl font-serif text-brand-text">Ascultă. <span class="italic text-brand-muted">Privește. Simte.</span></h2>
+                </div>
+                <a href="#" class="mt-6 md:mt-0 text-xs font-bold uppercase tracking-[0.2em] text-brand-text hover:text-brand-10 flex items-center gap-2 transition-colors">
+                    Canalul YouTube <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="group cinematic-reveal">
+                    <div class="relative aspect-video overflow-hidden rounded-md bg-brand-30 shadow-lg border border-brand-30 group-hover:border-brand-10 transition-colors duration-500">
+                        <iframe width="1010" height="568" src="https://www.youtube.com/embed/mQuBQCT0XBU?list=RDmQuBQCT0XBU" title="Georgiana Nistor - Colaj Vlaska | LIVE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-6 px-1">
+                        <p class="text-brand-10 text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Colaj Vlaska</p>
+                        <h3 class="text-xl font-serif text-brand-text group-hover:text-brand-10 transition-colors">Georgiana Nistor - Colaj Vlaska | LIVE</h3>
+                    </div>
+                </div>
+
+                <div class="group cinematic-reveal delay-200">
+                    <div class="relative aspect-video overflow-hidden rounded-md bg-brand-30 shadow-lg border border-brand-30 group-hover:border-brand-10 transition-colors duration-500">
+                        <iframe width="1010" height="568" src="https://www.youtube.com/embed/qgWzS93R75w?list=RDmQuBQCT0XBU" title="Georgiana Nistor - Stau printre străini cu anii" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-6 px-1">
+                        <p class="text-brand-muted text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Videoclip Oficial</p>
+                        <h3 class="text-xl font-serif text-brand-text group-hover:text-brand-10 transition-colors">Georgiana Nistor - Stau printre străini cu anii</h3>
+                    </div>
+                </div>
+
+                <div class="group cinematic-reveal delay-400">
+                    <div class="relative aspect-video overflow-hidden rounded-md bg-brand-30 shadow-lg border border-brand-30 group-hover:border-brand-10 transition-colors duration-500">
+                        <iframe width="1010" height="568" src="https://www.youtube.com/embed/Lumaat5RnHA" title="Georgiana Nistor - Colaj sârbe de nunta | LIVE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-6 px-1">
+                        <p class="text-brand-muted text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Colaj sârbe de nunta</p>
+                        <h3 class="text-xl font-serif text-brand-text group-hover:text-brand-10 transition-colors">Georgiana Nistor - Colaj sârbe de nunta | LIVE</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="rezervare" class="relative bg-brand-60 py-24 md:py-32 px-4 md:px-6 z-10">
+        <div class="max-w-6xl mx-auto w-full">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+                
+                <div class="lg:col-span-2 cinematic-reveal">
+                    <div class="w-16 h-[2px] bg-brand-10 mb-8"></div>
+                    <h2 class="text-5xl md:text-6xl lg:text-7xl font-serif text-brand-text mb-6">
+                        Fă Pasul <br><span class="italic text-brand-10">Către Magie.</span>
+                    </h2>
+                    <p class="text-brand-text/80 font-light text-lg leading-relaxed mb-10">
+                        Fiecare detaliu contează. Povestește-ne despre viziunea ta, iar noi ne vom asigura că muzica noastră va transforma evenimentul într-o amintire memorabilă.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-30 flex items-center justify-center flex-shrink-0 border border-brand-10/30">
+                                <i data-lucide="calendar-clock" class="w-5 h-5 text-brand-10"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-brand-text font-bold text-sm uppercase tracking-widest mb-1">Calendar Limitat</h4>
+                                <p class="text-brand-muted text-sm font-light">Datele pentru sezonul viitor se rezervă extrem de rapid.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-30 flex items-center justify-center flex-shrink-0 border border-brand-10/30">
+                                <i data-lucide="file-signature" class="w-5 h-5 text-brand-10"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-brand-text font-bold text-sm uppercase tracking-widest mb-1">Garanție Contractuală</h4>
+                                <p class="text-brand-muted text-sm font-light">Ne angajăm 100% pentru o prestație sonoră și vizuală impecabilă.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 cinematic-reveal delay-200">
+                    <div class="bg-brand-30/80 backdrop-blur-md p-6 sm:p-8 md:p-12 rounded-2xl border border-brand-10/20 shadow-[0_20px_50px_rgba(0,0,0,0.15)] relative overflow-hidden">
+                        
+                        <div class="absolute -top-20 -right-20 w-64 h-64 bg-brand-10/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+                        <h3 class="text-2xl font-serif text-brand-text mb-8 relative z-10">Trimite Solicitarea Ta</h3>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Solicitarea a fost trimisă cu succes! Vă vom contacta în cel mai scurt timp. (Demo)');" class="space-y-6 relative z-10">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Numele tău</label>
+                                    <input type="text" required class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light" placeholder="ex. Familia Popescu">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Telefon</label>
+                                    <input type="tel" required class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light" placeholder="ex. 07xx xxx xxx">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Alege Data Magică</label>
+                                    <input type="date" required class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Tip Eveniment</label>
+                                    <div class="relative">
+                                        <select required class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light appearance-none">
+                                            <option value="" disabled selected class="text-brand-muted">Selectează ocazia...</option>
+                                            <option value="nunta" class="bg-brand-60">Nuntă</option>
+                                            <option value="botez" class="bg-brand-60">Botez</option>
+                                            <option value="majorat" class="bg-brand-60">Majorat / Petrecere Privată</option>
+                                            <option value="corporate" class="bg-brand-60">Eveniment Corporate</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted pointer-events-none"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Locație / Oraș</label>
+                                <input type="text" class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light" placeholder="ex. Restaurant Grand Palace, Brașov">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-brand-text/80 font-bold uppercase tracking-[0.2em] ml-1">Mesajul tău (Detalii)</label>
+                                <textarea rows="3" class="w-full bg-brand-60/50 border border-brand-text/10 rounded-lg px-4 py-3.5 text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-10 focus:bg-brand-60 focus:ring-1 focus:ring-brand-10/50 transition-all font-light resize-none" placeholder="Spune-ne câte ceva despre viziunea ta, numărul aproximativ de invitați..."></textarea>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full relative inline-flex items-center justify-center px-4 sm:px-8 py-4 sm:py-5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-brand-60 bg-brand-10 hover:bg-brand-text hover:text-brand-60 shadow-xl shadow-brand-10/20 transition-all duration-300 rounded-lg group">
+                                    <span>Cere o Ofertă Personalizată</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 ml-3 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-30 border-t border-brand-text/10 pt-16 pb-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            
+            <div>
+                <a href="#" class="text-2xl font-serif tracking-[0.2em] uppercase text-brand-text mb-4 inline-block hover:text-brand-10 transition-colors">Urticarie</a>
+                <p class="text-brand-muted font-light text-sm leading-relaxed max-w-xs mt-2">
+                    Aducem tradiția și voia bună la evenimentul tău. O experiență muzicală premium pentru amintiri de neuitat alături de cei dragi.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="text-brand-text font-bold text-xs uppercase tracking-widest mb-6">Navigare Rapidă</h4>
+                <ul class="space-y-3 text-sm font-light text-brand-muted">
+                    <li><a href="#povestea" class="hover:text-brand-10 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3 text-brand-10"></i> Povestea Noastră</a></li>
+                    <li><a href="#evenimente" class="hover:text-brand-10 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3 text-brand-10"></i> Servicii & Evenimente</a></li>
+                    <li><a href="#lansari" class="hover:text-brand-10 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3 text-brand-10"></i> Portofoliu Video</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-brand-text font-bold text-xs uppercase tracking-widest mb-6">Informații Contact</h4>
+                <ul class="space-y-4 text-sm font-light text-brand-muted">
+                    <li class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-60 flex items-center justify-center border border-brand-10/20">
+                            <i data-lucide="phone" class="w-3 h-3 text-brand-10"></i>
+                        </div>
+                        <a href="tel:+40700000000" class="hover:text-brand-10 transition-colors">+40 700 000 000</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-60 flex items-center justify-center border border-brand-10/20">
+                            <i data-lucide="mail" class="w-3 h-3 text-brand-10"></i>
+                        </div>
+                        <a href="mailto:contact@urticarie.ro" class="hover:text-brand-10 transition-colors">contact@urticarie.ro</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-60 flex items-center justify-center border border-brand-10/20">
+                            <i data-lucide="map-pin" class="w-3 h-3 text-brand-10"></i>
+                        </div>
+                        <span>Disponibili oriunde în România</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-brand-text/5 pt-8 flex flex-col md:flex-row items-center justify-between max-w-7xl mx-auto px-6">
+            <p class="text-brand-muted text-[10px] uppercase tracking-[0.2em] mb-4 md:mb-0">
+                &copy; <span id="year"></span> Formația Urticarie. Toate drepturile rezervate.
+            </p>
+            <div class="flex gap-4">
+                <a href="#" class="w-8 h-8 rounded-full border border-brand-text/10 flex items-center justify-center text-brand-muted hover:text-brand-60 hover:bg-brand-10 transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                <a href="#" class="w-8 h-8 rounded-full border border-brand-text/10 flex items-center justify-center text-brand-muted hover:text-brand-60 hover:bg-brand-10 transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="w-8 h-8 rounded-full border border-brand-text/10 flex items-center justify-center text-brand-muted hover:text-brand-60 hover:bg-brand-10 transition-all"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-[9999] flex flex-col items-end gap-3">
+        
+        <div id="theme-menu" class="bg-brand-30/95 backdrop-blur-xl border border-brand-text/10 p-5 rounded-2xl shadow-2xl flex flex-col gap-5 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 max-w-xs md:max-w-sm">
+            
+            <div class="text-center mb-1 border-b border-brand-text/10 pb-3">
+                <span class="text-xs text-brand-text font-bold uppercase tracking-widest">Sistem 60-30-10</span>
+                <p class="text-[10px] text-brand-muted mt-1">Alegeți paleta potrivită pentru identitatea vizuală a formației.</p>
+            </div>
+
+            <div>
+                <span class="text-[10px] text-brand-text/70 uppercase tracking-widest font-bold mb-3 block">Palete Întunecate (Cinematic)</span>
+                <div class="grid grid-cols-4 gap-3">
+                    <button onclick="setTheme('apus')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #1A1514 50%, #D4AF37 50%);" title="Apus Cinematic (Implicit)"></button>
+                    <button onclick="setTheme('padure')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #0A1A14 50%, #2ECC71 50%);" title="Pădurea de Smarald"></button>
+                    <button onclick="setTheme('noapte')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #0B1021 50%, #3A86FF 50%);" title="Miezul Nopții"></button>
+                </div>
+            </div>
+
+            <div>
+                <span class="text-[10px] text-brand-text/70 uppercase tracking-widest font-bold mb-3 block">Palete Luminoase (Minimaliste)</span>
+                <div class="grid grid-cols-5 gap-3">
+                    <button onclick="setTheme('vintage')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F5EEE1 50%, #B43C32 50%);" title="Folk Vintage (Rustic)"></button>
+                    <button onclick="setTheme('t1')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F7F8FA 50%, #3B82F6 50%);" title="Soft Gray + Blue Accent"></button>
+                    <button onclick="setTheme('t2')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #FFFFFF 50%, #6B7280 50%);" title="Elegant Neutrals"></button>
+                    <button onclick="setTheme('t3')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #FAF8F6 50%, #B8C2CC 50%);" title="Muted Pastels"></button>
+                    <button onclick="setTheme('t4')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F5F5F4 50%, #7C7569 50%);" title="Soft Earth Tones"></button>
+                    <button onclick="setTheme('t5')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #FFFFFF 50%, #000000 50%);" title="Black & White Minimal"></button>
+                    <button onclick="setTheme('t6')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #EAF2F8 50%, #5E7C99 50%);" title="Soft Blue Monochrome"></button>
+                    <button onclick="setTheme('t7')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F8F9FA 50%, #F97316 50%);" title="Gray + Orange Accent"></button>
+                    <button onclick="setTheme('t8')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F5F5F5 50%, #C0996C 50%);" title="Dusty Blue + Tan"></button>
+                    <button onclick="setTheme('t9')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #F0F3F7 50%, #319795 50%);" title="Cool Gray + Teal"></button>
+                    <button onclick="setTheme('t10')" class="w-8 h-8 rounded-full border-2 border-transparent hover:border-brand-text transition-all transform hover:scale-110 shadow-md" style="background: linear-gradient(135deg, #FAF9F7 50%, #A8B29A 50%);" title="Minimal Sand & Soft Green"></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex flex-col gap-3">
+            <button id="theme-toggle" class="w-14 h-14 bg-brand-30 border border-brand-10/40 rounded-full flex items-center justify-center text-brand-text hover:text-brand-10 shadow-[0_0_20px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-500 hover:scale-105" title="Schimbă Tematica">
+                <i data-lucide="palette" class="w-6 h-6"></i>
+            </button>
+            
+            <button id="music-toggle" class="w-14 h-14 bg-brand-10 border border-brand-10/40 rounded-full flex items-center justify-center text-brand-60 shadow-[0_0_20px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-500 hover:scale-105" title="Redă Muzica Ambientala">
+                <i data-lucide="play" class="w-6 h-6 ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('urticarie_theme') || 'apus'; 
+        htmlElement.setAttribute('data-theme', savedTheme);
+
+        function setTheme(themeName) {
+            htmlElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('urticarie_theme', themeName);
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (themeMenu.classList.contains('opacity-0')) {
+                themeMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                themeMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            } else {
+                themeMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                themeMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!themeMenu.contains(e.target) && !themeToggle.contains(e.target)) {
+                themeMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                themeMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            }
+        });
+
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i data-lucide="play" class="w-6 h-6 ml-1"></i>';
+                musicToggle.setAttribute('title', 'Redă Muzica Ambientala');
+            } else {
+                bgMusic.play().catch(e => console.log(e));
+                musicToggle.innerHTML = '<i data-lucide="pause" class="w-6 h-6"></i>';
+                musicToggle.setAttribute('title', 'Oprește Muzica');
+            }
+            isPlaying = !isPlaying;
+            lucide.createIcons(); 
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.cinematic-reveal').forEach(el => observer.observe(el));
+
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop < 50) {
+                navbar.style.transform = 'translateY(0)';
+                navbar.classList.remove('bg-brand-60/95', 'backdrop-blur-md', 'border-b', 'border-brand-30');
+                return;
+            }
+            if (scrollTop > lastScrollTop) {
+                navbar.style.transform = 'translateY(-100%)'; 
+            } else {
+                navbar.style.transform = 'translateY(0)'; 
+                navbar.classList.add('bg-brand-60/95', 'backdrop-blur-md', 'border-b', 'border-brand-30');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; 
+        }, { passive: true });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        function toggleMobileMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                mobileBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+    </script>
+</body>
+</html>
